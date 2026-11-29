@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cepair-Ecommerce Store</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    <div class="bg-[#020c24] text-white text-sm px-5 lg:px-10 py-3 flex flex-col items-center gap-3 lg:flex-row lg:justify-between">
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <p><span class="text-[#ffab1a]">📍</span> Sonadanga Abasik-2, khulna</p>
+            <p><span class="text-[#ffab1a]">✉</span> brishtypain@gmail.com</p>
+            <p class="hidden lg:block"><span class="text-[#ffab1a]">🕐</span> Mon – Fri: 09:00 am – 07:00 pm</p>
+        </div>
+        <div class="flex gap-3 items-center">
+            <div class="w-10 h-10 rounded-full bg-[#ffab1a] flex justify-center items-center">📞</div>
+            <p class="font-semibold">01576612494</p>
+        </div>
+    </div>
+    <div class="bg-[#042f6f] px-5 lg:px-10">
+
+        <div class="lg:flex lg:justify-between lg:items-center py-5">
+
+            <div class="flex justify-between items-center">
+                <div class="flex gap-3 items-center">
+                    <div class="w-14 h-14 rounded-xl bg-[#ffab1a] flex justify-center items-center text-2xl">🔧</div>
+                    <p class="text-3xl font-bold text-white">Ce<span class="text-[#ffab1a]">pair</span></p>
+                </div>
+                <button onclick="toggleMenu()" class="lg:hidden w-11 h-11 rounded-lg border border-gray-400 text-white text-2xl">☰</button>
+            </div>
+
+            <div id="menu" class="hidden lg:block mt-4 lg:mt-0">
+                <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-5 text-white font-semibold">
+                    <a href="#">HOME</a>
+                    <a href="#">ABOUT</a>
+                    <a href="#">SERVICES</a>
+                    <a href="#">PRICES</a>
+                    <a href="#">TEAM</a>
+                    <a href="#">CONTACT</a>
+                    <a href="#">TASK 4</a>
+                    <a href="#" class="text-[#ffab1a]">ECOMMERCE STORE</a>
+                    <a href="#">TASKLY</a>
+                    <a href="#" class="bg-[#ffab1a] text-[#042f6f] px-6 py-3 rounded-lg text-center">Get a Quote</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="py-16">
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-3">Ecommerce Store</h1>
+            <p class="text-white">Home <span class="text-gray-400 mx-1">/</span> <span class="text-[#ffab1a]">Ecommerce Store</span></p>
+        </div>
+
+    </div>
+
+    <div class="h-[60px]"></div>
+
+    <section class="bg-[#faf7f0] px-4 lg:px-10 py-16">
+
+        <div class="text-center">
+            <p class="text-sm font-semibold text-[#ffab1a]">● SHOP</p>
+            <h2 class="text-3xl lg:text-5xl font-bold text-[#042f6f]">Ecommerce Store</h2>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8 max-w-[1200px] mx-auto mt-12">
+            <div class="flex-1">
+                <div id="products" class="grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-5"></div>
+
+                <div id="show-more" class="text-center mt-10">
+                    <button id="show-more-btn" onclick="showMore()" class="bg-[#042f6f] text-[#ffab1a] font-semibold px-8 py-4 rounded-xl">Show more</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 lg:p-6 lg:w-[400px] h-fit">
+
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold text-[#042f6f]">Your Cart</h3>
+                    <div id="cart-count" class="w-10 h-10 rounded-full bg-[#ffab1a] text-[#042f6f] font-bold flex justify-center items-center">0</div>
+                </div>
+
+                <div id="cart-items" class="mt-5"></div>
+
+                <div class="bg-[#042f6f] rounded-2xl p-5 mt-5">
+                    <p class="text-[#ffab1a]">Total amount</p>
+                    <div class="flex justify-between items-end">
+                        <p id="cart-total" class="text-4xl font-bold text-white">$0</p>
+                        <p id="cart-qty" class="text-gray-300">0 items</p>
+                    </div>
+                </div>
+
+                <button onclick="clearCart()" class="w-full bg-[#faf7f0] rounded-xl py-4 text-center font-semibold text-[#042f6f] mt-5">🗑 Clear Cart</button>
+
+            </div>
+
+        </div>
+    </section>
+    <button onclick="window.scrollTo(0, 0)" class="fixed bottom-5 right-5 w-[60px] h-[60px] bg-[#ffab1a] text-[#042f6f] text-2xl rounded-lg">↑</button>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("hidden");
+        }
+        const products = [
+            { name: "Essence Mascara Lash Princess", price: 9.99, image: "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp" },
+            { name: "Eyeshadow Palette with Mirror", price: 19.99, image: "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp" },
+            { name: "Powder Canister", price: 14.99, image: "https://cdn.dummyjson.com/product-images/beauty/powder-canister/thumbnail.webp" },
+            { name: "Red Lipstick", price: 12.99, image: "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/thumbnail.webp" },
+            { name: "Red Nail Polish", price: 8.99, image: "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/thumbnail.webp" },
+            { name: "Calvin Klein CK One", price: 49.99, image: "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp" },
+            { name: "Chanel Coco Noir Eau De", price: 129.99, image: "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/thumbnail.webp" },
+            { name: "Dior J'adore", price: 89.99, image: "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/thumbnail.webp" },
+            { name: "Dolce Shine Eau de", price: 69.99, image: "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/thumbnail.webp" },
+            { name: "Gucci Bloom Eau de", price: 79.99, image: "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/thumbnail.webp" },
+            { name: "Annibale Colombo Bed", price: 1899.99, image: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/thumbnail.webp" },
+            { name: "Annibale Colombo Sofa", price: 2499.99, image: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/thumbnail.webp" },
+            { name: "Bedside Table African Cherry", price: 299.99, image: "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/thumbnail.webp" },
+            { name: "Knoll Saarinen Executive Conference Chair", price: 499.99, image: "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/thumbnail.webp" },
+            { name: "Wooden Bathroom Sink With Mirror", price: 799.99, image: "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/thumbnail.webp" },
+            { name: "Apple", price: 1.99, image: "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp" },
+            { name: "Beef Steak", price: 12.99, image: "https://cdn.dummyjson.com/product-images/groceries/beef-steak/thumbnail.webp" },
+            { name: "Cat Food", price: 8.99, image: "https://cdn.dummyjson.com/product-images/groceries/cat-food/thumbnail.webp" },
+            { name: "Chicken Meat", price: 9.99, image: "https://cdn.dummyjson.com/product-images/groceries/chicken-meat/thumbnail.webp" },
+            { name: "Cooking Oil", price: 4.99, image: "https://cdn.dummyjson.com/product-images/groceries/cooking-oil/thumbnail.webp" },
+            { name: "Cucumber", price: 1.49, image: "https://cdn.dummyjson.com/product-images/groceries/cucumber/thumbnail.webp" },
+            { name: "Dog Food", price: 10.99, image: "https://cdn.dummyjson.com/product-images/groceries/dog-food/thumbnail.webp" },
+            { name: "Eggs", price: 2.99, image: "https://cdn.dummyjson.com/product-images/groceries/eggs/thumbnail.webp" },
+            { name: "Fish Steak", price: 14.99, image: "https://cdn.dummyjson.com/product-images/groceries/fish-steak/thumbnail.webp" },
+            { name: "Green Bell Pepper", price: 1.29, image: "https://cdn.dummyjson.com/product-images/groceries/green-bell-pepper/thumbnail.webp" },
+            { name: "Green Chili Pepper", price: 0.99, image: "https://cdn.dummyjson.com/product-images/groceries/green-chili-pepper/thumbnail.webp" },
+            { name: "Honey Jar", price: 6.99, image: "https://cdn.dummyjson.com/product-images/groceries/honey-jar/thumbnail.webp" },
+            { name: "Ice Cream", price: 5.49, image: "https://cdn.dummyjson.com/product-images/groceries/ice-cream/thumbnail.webp" },
+            { name: "Juice", price: 3.99, image: "https://cdn.dummyjson.com/product-images/groceries/juice/thumbnail.webp" },
+            { name: "Kiwi", price: 2.49, image: "https://cdn.dummyjson.com/product-images/groceries/kiwi/thumbnail.webp" },
+            { name: "Lemon", price: 0.79, image: "https://cdn.dummyjson.com/product-images/groceries/lemon/thumbnail.webp" },
+            { name: "Milk", price: 3.49, image: "https://cdn.dummyjson.com/product-images/groceries/milk/thumbnail.webp" },
+            { name: "Mulberry", price: 4.99, image: "https://cdn.dummyjson.com/product-images/groceries/mulberry/thumbnail.webp" },
+            { name: "Nescafe Coffee", price: 7.99, image: "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/thumbnail.webp" },
+            { name: "Potatoes", price: 2.29, image: "https://cdn.dummyjson.com/product-images/groceries/potatoes/thumbnail.webp" },
+            { name: "Protein Powder", price: 19.99, image: "https://cdn.dummyjson.com/product-images/groceries/protein-powder/thumbnail.webp" }
+        ];
+
+        let cart = [];
+        let visibleCount = 12;
+
+        function showMore() {
+            if (visibleCount >= products.length) {
+                visibleCount = 12;
+                document.getElementById("products").scrollIntoView();
+            } else {
+                visibleCount = visibleCount + 12;
+            }
+
+            if (visibleCount >= products.length) {
+                document.getElementById("show-more-btn").innerText = "Show less";
+            } else {
+                document.getElementById("show-more-btn").innerText = "Show more";
+            }
+
+            showProducts();
+        }
+
+        function showProducts() {
+            let html = "";
+            for (let i = 0; i < visibleCount; i++) {
+                html += `
+                    <div class="bg-white rounded-3xl p-4 lg:p-6 h-fit">
+                        <img src="${products[i].image}" alt="${products[i].name}" class="h-[130px] lg:h-[160px] mx-auto object-contain">
+                        <h3 class="line-clamp-2 text-base lg:text-xl font-bold text-[#042f6f] mt-4">${products[i].name}</h3>
+                        <p class="text-[#ffab1a] text-base lg:text-lg mt-1 mb-4">$${products[i].price}</p>
+                        <button onclick="addToCart(${i})" class="w-full bg-[#ffab1a] text-[#042f6f] font-semibold text-sm lg:text-base py-3 lg:py-4 rounded-xl">+ Add to Cart</button>
+                    </div>
+                `;
+            }
+            document.getElementById("products").innerHTML = html;
+        }
+
+        
+        function addToCart(index) {
+            const product = products[index];
+            let found = false;
+            for (let i = 0; i < cart.length; i++) {
+                if (cart[i].name === product.name) {
+                    cart[i].qty = cart[i].qty + 1;
+                    found = true;
+                }
+            }
+            if (found === false) {
+                cart.push({ name: product.name, price: product.price, qty: 1 });
+            }
+            showCart();
+        }
+        function clearCart() {
+            cart = [];
+            showCart();
+        }
+
+        function showCart() {
+            let totalPrice = 0;
+            let totalQty = 0;
+            let html = "";
+
+            for (let i = 0; i < cart.length; i++) {
+                totalPrice = totalPrice + cart[i].price * cart[i].qty;
+                totalQty = totalQty + cart[i].qty;
+                html += `
+                    <div class="flex justify-between gap-3 bg-[#faf7f0] rounded-xl p-4 mb-3">
+                        <div>
+                            <p class="font-semibold text-[#042f6f]">${cart[i].name}</p>
+                            <p class="text-gray-500">${cart[i].qty} × $${cart[i].price}</p>
+                        </div>
+                        <p class="font-semibold text-[#042f6f]">$${(cart[i].price * cart[i].qty).toFixed(2)}</p>
+                    </div>
+                `;
+            }
+
+            if (cart.length === 0) {
+                html = `
+                    <div class="bg-[#faf7f0] rounded-2xl p-10 text-center">
+                        <p class="text-3xl text-[#ffab1a]">🛍</p>
+                        <p class="text-lg text-[#042f6f] mt-3">Your cart is empty</p>
+                        <p class="text-gray-500">Add a product to see it here.</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById("cart-items").innerHTML = html;
+            document.getElementById("cart-count").innerText = totalQty;
+            document.getElementById("cart-total").innerText = "$" + Number(totalPrice.toFixed(2));
+            document.getElementById("cart-qty").innerText = totalQty + " items";
+        }
+
+       
+        showProducts();
+        showCart();
+    </script>
+
+</body>
+</html>
